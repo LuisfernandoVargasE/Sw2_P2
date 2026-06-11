@@ -1,0 +1,49 @@
+
+type Cuenta {
+    cuentaId: ID!
+    clienteId: Int!
+    saldo: Float!
+    movimientos: [Movimiento!]
+    pagos: [Pago!]
+}
+
+type Movimiento {
+    movimientoId: ID!
+    fecha: String!
+    monto: Float!
+}
+
+type Pago {
+    pagoId: ID!
+    facturaId: Int!
+    fechaPago: String!
+    monto: Float!
+    cuenta: Cuenta
+}
+
+type Query {
+    getAllCuentas: [Cuenta!]!
+    getCuentaById(cuentaId: ID!): Cuenta
+    getCuentaByClienteId(clienteId: Int!): Cuenta
+    getAllPagos: [Pago!]!
+    getPagoById(pagoId: ID!): Pago
+    getPagoByFacturaId(facturaId: Int!): Pago
+    getAllMovimientos: [Movimiento!]!
+    getMovimientoById(movimientoId: ID!): Movimiento
+    getMovimientosByCuentaId(cuentaId: ID!): [Movimiento!]!
+}
+
+type Mutation {
+    createCuenta(clienteId: Int!): Cuenta!
+    updateCuenta(cuentaId: ID!, clienteId: Int): Cuenta!
+    deleteCuenta(cuentaId: ID!): Boolean!
+
+    createPago(facturaId: Int!, fechaPago: String!, monto: Float!, cuentaId: ID): Pago!
+    updatePago(pagoId: ID!, facturaId: Int, fechaPago: String, monto: Float, cuentaId: ID): Pago!
+    deletePago(pagoId: ID!): Boolean!
+    createMovimiento(clienteId: Int, cuentaId: ID, monto: Float!, fecha: String): Movimiento!
+}
+
+
+
+

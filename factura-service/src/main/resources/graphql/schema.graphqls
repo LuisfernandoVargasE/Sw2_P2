@@ -1,0 +1,44 @@
+type Estado {
+  estadoId: ID!
+  nombre: String!
+}
+
+type Factura {
+  facturaId: ID!
+  clienteId: Int!
+  fechaLectura: String!
+  descripcion: String!
+  monto: Float!
+  estado: Estado!
+}
+
+type Query {
+  getAllFacturas: [Factura!]!
+  getFacturasByClienteId(clienteId: Int!): [Factura!]!
+  getFacturaById(facturaId: ID!): Factura
+  getAllEstados: [Estado!]!
+}
+
+type Mutation {
+  createFactura(
+    clienteId: Int!
+    fechaLectura: String!
+    descripcion: String!
+    monto: Float!
+    estadoId: ID
+    estadoNombre: String
+  ): Factura!
+
+  updateFactura(
+    facturaId: ID!
+    clienteId: Int
+    fechaLectura: String
+    descripcion: String
+    monto: Float
+    estadoId: ID
+    estadoNombre: String
+  ): Factura!
+
+  deleteFactura(facturaId: ID!): Boolean!
+}
+
